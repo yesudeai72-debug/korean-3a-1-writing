@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>유학 생활을 잘 하기 위해서</title>
+<meta name="claude:search" content="한국어 쓰기 수업용 4단계 웹앱입니다. 1단계에서 학업·한국어, 친구·문화, 건강·일상 관리, 여가·마음 관리 네 항목의 빈칸에 자기 생각을 쓰고, 2단계에서 -는 것이 좋다, -아/어 보세요, -아/어야 하다 문형으로 문장을 만듭니다. 3단계에서는 중요 표현을 보고 도입, 본론, 결론을 쓰고, 4단계에서 20칸 원고지에 직접 써서 제출합니다. 공책처럼 밝은 바탕에 파란색과 노란색을 쓴 학습지 형태입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf6,#10172a);--card:light-dark(#ffffff,#1a2440);--ink:light-dark(#1b2340,#eef1fa);--sub:light-dark(#5a6280,#a9b1cc);--blue:light-dark(#1f4fd8,#7ea2ff);--blueSoft:light-dark(#e8eeff,#22305a);--yel:#ffcc33;--line:light-dark(#d9def0,#2e3a60);--ok:light-dark(#1f7a3d,#7ee0a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--blue);color:#fff;padding:28px 16px 22px}
+header .in{max-width:900px;margin:auto}
+header h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin:0 0 18px}
+.mode{display:inline-block;margin:0 0 12px;background:rgba(255,255,255,.18);border-radius:8px;padding:2px 10px;font-size:14px}
+.steps{display:flex;gap:8px;flex-wrap:wrap;list-style:none;padding:0;margin:0}
+.steps li{flex:1 1 140px}
+.steps button{width:100%;text-align:start;border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:12px;padding:8px 12px;font-size:15px;min-height:48px;cursor:pointer}
+.steps button b{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:18px}
+.steps button.on{background:var(--yel);color:#1b2340}
+.steps button:disabled:not(.on){cursor:default;opacity:.6}
+.steps button:disabled.on{cursor:default}
+</style>
+<header><div class="in">
+<p class="mode" id="modeTag" hidden>선생님 보기: 단계를 자유롭게 넘길 수 있어요</p>
+<h1>유학 생활을 잘 하기 위해서 무엇을 해야 합니까?</h1>
+<ol class="steps">
+<li><button type="button" id="t1" class="on"><b>1단계</b>생각 모으기</button></li>
+<li><button type="button" id="t2"><b>2단계</b>문법 연습</button></li>
+<li><button type="button" id="t3"><b>3단계</b>문장 구성하기</button></li>
+<li><button type="button" id="t4"><b>4단계</b>원고지에 쓰기</button></li>
+</ol>
+</div></header>
+
+<style>
+main{max-width:900px;margin:auto;padding:24px 16px 48px}
+.guide{background:var(--blueSoft);border-radius:14px;padding:14px 18px;margin-bottom:22px}
+.guide h2{margin:0 0 4px;font-size:22px;color:var(--blue)}
+.guide p{margin:0}
+.sheet{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:8px 20px}
+.row{display:flex;align-items:flex-start;gap:12px;padding:16px 0;border-bottom:1px dashed var(--line)}
+.row:last-child{border-bottom:0}
+.box{width:26px;height:26px;flex:none;border:2.5px solid var(--blue);border-radius:6px;display:grid;place-items:center;margin-top:5px}
+.row.done .box{background:var(--blue)}
+.row.done .box::after{content:"";width:8px;height:14px;border:solid #fff;border-width:0 3.5px 3.5px 0;transform:translate(0,-2px) rotate(45deg)}
+.row p{margin:0;flex:1;line-height:2.1}
+.row strong{font-family:Jua,sans-serif;font-weight:400;font-size:19px}
+.fill{font-size:17px;width:12em;max-width:100%;min-height:40px;padding:2px 6px;border:none;border-bottom:3px dashed var(--blue);background:transparent;border-radius:0;vertical-align:middle}
+.fill:focus{outline:none;background:var(--blueSoft);border-bottom-style:solid}
+.bar{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:20px}
+.btn{min-height:48px;padding:10px 22px;border-radius:12px;border:2px solid var(--blue);background:transparent;cursor:pointer;font-family:Jua,sans-serif;font-size:18px}
+.btn.main{background:var(--blue);color:#fff;margin-inline-start:auto}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.msg{width:100%;margin:0;color:var(--blue);font-size:15px;min-height:1.4em}
+</style>
+<main>
+
+<section id="s1">
+<div class="guide">
+<h2>1단계: 빈칸을 채우세요</h2>
+<p>유학 생활을 잘 하기 위해서 무엇을 해야 합니까? 네 가지 영역을 모두 생각해 보고, 빈칸에 나의 생각을 쓰세요.</p>
+</div>
+<div class="sheet" id="list1"></div>
+<div class="bar">
+<button class="btn" id="reset1" type="button">다시 하기</button>
+<button class="btn main" id="next1" type="button">다음 단계로 →</button>
+<p class="msg" id="msg1" aria-live="polite"></p>
+</div>
+</section>
+
+<style>
+.g{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:16px}
+.g.done{border-color:var(--ok)}
+.g h3{margin:0 0 10px;font-size:21px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.pat{background:var(--blueSoft);color:var(--blue);border-radius:999px;padding:2px 14px;font-family:"Gowun Dodum",sans-serif;font-size:17px}
+.g dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center}
+.g dt{font-family:Jua,sans-serif;font-size:17px}
+.g dd{margin:0}
+.g dd b{color:var(--blue)}
+.line{display:flex;align-items:flex-end;gap:4px}
+.line input{flex:1;font-size:17px;min-height:46px;padding:6px 8px;border:none;border-bottom:3px dashed var(--blue);background:transparent;border-radius:0}
+.line input:focus{outline:none;background:var(--blueSoft);border-bottom-style:solid}
+.fb{grid-column:2;margin:0;font-size:15px;min-height:1.3em;color:var(--sub)}
+.fb.ok{color:var(--ok)}
+@media(max-width:520px){.g dl{grid-template-columns:1fr}.fb{grid-column:1}}
+</style>
+<section id="s2" hidden>
+<div class="guide">
+<h2>2단계: 문법 연습</h2>
+<p>문형과 보기를 읽으세요. 그리고 빈칸에 문장을 만들어 쓰세요.</p>
+</div>
+<div id="list2"></div>
+<div class="bar">
+<button class="btn tonly" id="back2" type="button">← 1단계로</button>
+<button class="btn main" id="next2" type="button">다음 단계로 →</button>
+<p class="msg" id="msg2" aria-live="polite"></p>
+</div>
+</section>
+
+<style>
+.part{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:16px}
+.part.done{border-color:var(--ok)}
+.part h3{margin:0 0 10px;font-size:22px}
+.tag{background:var(--yel);color:#1b2340;border-radius:8px;padding:0 10px;font-size:19px}
+.sample{margin:0 0 12px;padding:10px 14px;background:var(--blueSoft);border-radius:10px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.sample span{font-family:Jua,sans-serif;font-size:15px;color:var(--blue);margin-inline-end:4px}
+.ex2{font-style:normal;background:var(--card);color:var(--blue);border:1.5px solid var(--blue);border-radius:999px;padding:2px 12px}
+.part label{display:block;font-family:Jua,sans-serif;font-size:17px;margin-bottom:4px}
+.part textarea{width:100%;min-height:96px;font-size:17px;line-height:1.7;padding:10px 12px;border:2px dashed var(--blue);border-radius:10px;background:transparent;resize:vertical}
+.part textarea:focus{outline:none;border-style:solid;background:var(--blueSoft)}
+</style>
+<section id="s3" hidden>
+<div class="guide">
+<h2>3단계: 문장 구성하기</h2>
+<p>중요 표현을 사용해서 도입, 본론, 결론을 직접 쓰세요.</p>
+</div>
+<div id="list3"></div>
+<div class="bar">
+<button class="btn tonly" id="back3" type="button">← 2단계로</button>
+<button class="btn main" id="next3" type="button">다음 단계로 →</button>
+<p class="msg" id="msg3" aria-live="polite"></p>
+</div>
+</section>
+
+<style>
+.rules{margin:6px 0 0;padding-left:1.2em;font-size:15px}
+.paper{position:relative;background:#fffef6;border-radius:14px;padding:18px;overflow-x:auto;box-shadow:0 2px 10px rgba(0,0,0,.12);cursor:text}
+.gp{min-width:560px;display:grid;gap:7px;color:#1d1d1d}
+.gr{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));border:1.5px solid #d9664a}
+.c{aspect-ratio:1;border-right:1px solid #eea08c;display:grid;place-items:center;font-size:clamp(15px,2.3vw,21px);line-height:1}
+.c:last-child{border-right:0}
+.c.p{place-items:end start;padding:0 0 12% 22%}
+.c.cur{background:#ffe9a8;box-shadow:inset 0 -3px 0 #1f4fd8}
+.c.ttl{color:#444}
+#ta{position:absolute;top:0;left:0;width:2em;height:2em;opacity:0;font-size:16px;resize:none;border:0;padding:0;pointer-events:none;overflow:hidden}
+.foot{display:flex;justify-content:space-between;gap:10px;color:var(--sub);font-size:15px;margin-top:10px;flex-wrap:wrap}
+.send{background:var(--card);border:2px solid var(--yel);border-radius:18px;padding:16px 20px;margin-top:20px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.send div{flex:1 1 220px}
+.send label{display:block;font-family:Jua,sans-serif;font-size:17px;margin-bottom:2px}
+.send input{width:100%;font-size:17px;min-height:48px;padding:8px 12px;border:2px dashed var(--blue);border-radius:10px;background:transparent}
+.send input:focus{outline:none;border-style:solid;background:var(--blueSoft)}
+.send .btn.main{margin:0}
+</style>
+<section id="s4" hidden>
+<div class="guide">
+<h2>4단계: 원고지에 쓰기</h2>
+<p>원고지 칸을 누르고 글을 쓰세요.</p>
+<ul class="rules">
+<li>새 문단을 시작할 때는 Enter 키를 누르세요. 문단의 첫 칸은 자동으로 비워집니다.</li>
+<li>한 칸에 한 글자를 씁니다. 띄어쓰기도 한 칸입니다.</li>
+<li>마침표(.)와 쉼표(,)도 한 칸에 씁니다. 줄 끝에서는 마지막 칸에 글자와 같이 씁니다.</li>
+<li>숫자와 영어는 한 칸에 두 개씩 씁니다.</li>
+</ul>
+</div>
+<div class="paper" id="paper">
+<textarea id="ta" aria-label="원고지에 글 쓰기" autocomplete="off" spellcheck="false"></textarea>
+<div class="gp" id="grid"></div>
+</div>
+<div class="foot"><span id="cnt"></span><span id="lines"></span></div>
+<div class="send">
+<div><label for="nm">이름</label><input id="nm" type="text" maxlength="20" autocomplete="off"></div>
+<button class="btn main" id="send" type="button">제출하기</button>
+<p class="msg" id="msg4" aria-live="polite"></p>
+</div>
+<div class="bar"><button class="btn tonly" id="back4" type="button">← 3단계로</button></div>
+</section>
+
+</main>
+
+<script>
+{
+/* ▼ Apps Script 웹앱 주소(https://script.google.com/macros/s/.../exec)를 따옴표 안에 붙여 넣으세요. */
+const API_URL="https://script.google.com/macros/s/AKfycbywt_tI4jSKolyOcRo2f2etgeWpgKKzl9YYV5QNDFsR0S1fW4G14sFKb70m7NUktj3D/exec";
+/* 주소가 있으면 학습자 모드, 주소 뒤에 ?mode=teacher를 붙이면 선생님 모드. 주소가 비어 있으면 미리보기(선생님 모드)예요. */
+const TEACHER=!API_URL||new URLSearchParams(location.search).get("mode")==="teacher";
+
+const items=[
+ {t:"학업·한국어",ex:["매일 복습하기","한국 드라마 보기"]},
+ {t:"친구·문화",ex:["동아리 가입하기","한국 친구와 대화하기"]},
+ {t:"건강·일상 관리",ex:["아침밥 먹기","운동하기","계획표 세우기"]},
+ {t:"여가·마음 관리",ex:["한국 여행하기","가족과 전화하기"]}
+];
+const grams=[
+ {p:"-는 것이 좋다",f:"조언하기",ex:"매일 복습하기 → 매일 복습을 하<b>는 것이 좋습니다</b>.",re:/것이\s*좋(습니다|아요|다)/,hint:"‘-는 것이 좋습니다’를 써 보세요."},
+ {p:"-아/어 보세요",f:"권유하기",ex:"한국 친구 사귀기 → 한국 친구를 사귀<b>어 보세요</b>.",re:/보세요/,hint:"‘-아/어 보세요’를 써 보세요."},
+ {p:"-아/어야 하다",f:"필요·당위 말하기",ex:"건강 관리하기 → 건강을 잘 관리<b>해야 합니다</b>.",re:/야\s*(합니다|해요|한다|하다)/,hint:"‘-아/어야 합니다’를 써 보세요."}
+];
+const parts=[
+ {t:"도입",s:["-(으)려면","노력이 필요합니다"]},
+ {t:"본론 1",s:["첫째,","-는 것이 좋습니다","-기 때문입니다"]},
+ {t:"본론 2",s:["둘째,","-아/어 보세요","-(으)ㄹ 수 있습니다"]},
+ {t:"본론 3",s:["마지막으로,","-아/어야 합니다","-(으)면"]},
+ {t:"결론",s:["이처럼","-(으)면","-(으)ㄹ 수 있습니다"]}
+];
+const TITLE="유학 생활을 잘 하는 방법";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const load=(k,d,ok)=>{try{const v=JSON.parse(localStorage.getItem(k));return ok(v)?v:d}catch(e){return d}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+let s1=load("sa-step1",items.map(()=>({on:false,v:""})),v=>Array.isArray(v)&&v.length===4);
+let s2=load("sa-step2",grams.map(()=>""),v=>Array.isArray(v)&&v.length===grams.length);
+let s3=load("sa-step3",parts.map(()=>""),v=>Array.isArray(v)&&v.length===parts.length);
+let s4=Object.assign({name:"",text:""},load("sa-step4",{},v=>v&&typeof v.text==="string"));
+let reach=load("sa-reach",1,v=>v>=1&&v<=4);
+let ok1=false,ok2=false,ok3=false,cur=1;
+const save=()=>{store("sa-step1",s1);store("sa-step2",s2);store("sa-step3",s3);store("sa-step4",{name:s4.name,text:s4.text})};
+
+/* 1단계 */
+const nums="①②③④";
+$("list1").innerHTML=items.map((it,i)=>`
+<div class="row" id="r${i}">
+ <span class="box" aria-hidden="true"></span>
+ <p><label for="v${i}"><strong>${nums[i]} ${it.t}:</strong></label> (예: ${it.ex.join(", ")}, <input class="fill" id="v${i}" type="text" maxlength="30" autocomplete="off"> )</p>
+</div>`).join("");
+const r1=()=>{
+ let n=0;
+ s1.forEach((s,i)=>{const el=$("v"+i);if(el.value!==s.v)el.value=s.v;const f=s.v.trim()!=="";s.on=f;if(f)n++;$("r"+i).classList.toggle("done",f)});
+ ok1=n===items.length;
+ $("next1").disabled=!TEACHER&&!ok1;
+ $("msg1").textContent=ok1?"좋아요! 다음 단계로 갈 수 있어요.":`4개 중 ${n}개를 썼어요. 네 가지를 모두 쓰세요.`;
+ save();
+};
+$("list1").addEventListener("input",e=>{const m=e.target.id.match(/^v(\d)$/);if(m){s1[m[1]].v=e.target.value;r1()}});
+$("reset1").addEventListener("click",()=>{s1=items.map(()=>({on:false,v:""}));r1()});
+
+/* 2단계 */
+$("list2").innerHTML=grams.map((g,i)=>`
+<article class="g" id="g${i}">
+ <h3>${i+1}) <span class="pat">${g.p}</span> (${g.f})</h3>
+ <dl>
+  <dt>보기:</dt><dd>${g.ex}</dd>
+  <dt><label for="w${i}">연습:</label></dt><dd class="line"><input id="w${i}" type="text" maxlength="80" autocomplete="off"><span>.</span></dd>
+  <p class="fb" id="f${i}" aria-live="polite"></p>
+ </dl>
+</article>`).join("");
+const r2=()=>{
+ let done=0;
+ s2.forEach((v,i)=>{
+  const n=$("w"+i);if(n.value!==v)n.value=v;
+  const t=v.trim(),ok=t&&grams[i].re.test(t);
+  if(ok)done++;
+  $("g"+i).classList.toggle("done",!!ok);
+  const f=$("f"+i);f.className="fb"+(ok?" ok":"");
+  f.textContent=!t?"":ok?"✓ 좋아요!":grams[i].hint;
+ });
+ ok2=done===grams.length;
+ $("next2").disabled=!TEACHER&&!ok2;
+ $("msg2").textContent=ok2?"모두 완성했어요!":`${grams.length}개 중 ${done}개를 완성했어요.`;
+ save();
+};
+$("list2").addEventListener("input",e=>{const m=e.target.id.match(/^w(\d)$/);if(m){s2[m[1]]=e.target.value;r2()}});
+
+/* 3단계 */
+$("list3").innerHTML=parts.map((p,i)=>`
+<article class="part" id="p${i}">
+ <h3><span class="tag">${p.t}</span></h3>
+ <p class="sample"><span>중요 표현</span>${p.s.map(x=>`<em class="ex2">${x}</em>`).join("")}</p>
+ <label for="x${i}">나의 문장</label>
+ <textarea id="x${i}" maxlength="400"></textarea>
+</article>`).join("");
+const r3=()=>{
+ let n=0;
+ s3.forEach((v,i)=>{const el=$("x"+i);if(el.value!==v)el.value=v;const f=v.trim()!=="";if(f)n++;$("p"+i).classList.toggle("done",f)});
+ ok3=n===parts.length;
+ $("next3").disabled=!TEACHER&&!ok3;
+ $("msg3").textContent=ok3?"좋아요! 다음 단계로 갈 수 있어요.":`${parts.length}개 중 ${n}개를 썼어요.`;
+ save();
+};
+$("list3").addEventListener("input",e=>{const m=e.target.id.match(/^x(\d)$/);if(m){s3[m[1]]=e.target.value;r3()}});
+
+/* 4단계: 원고지 */
+const C=20,PUN=/^[.,!?]$/,AN=/[A-Za-z0-9]/;
+const blank=()=>Array(C).fill("");
+const place=(t,start)=>{const r=blank();t.forEach((x,i)=>{if(start+i<C)r[start+i]=x});return r};
+const ta=$("ta"),grid=$("grid");
+let lay=null;
+const layout=()=>{
+ const text=s4.text,rows=[],map=new Array(text.length+1);
+ const tt=[...TITLE].slice(0,C),nt=[...s4.name.trim()].slice(0,C);
+ rows.push(place(tt,Math.max(0,Math.floor((C-tt.length)/2))));
+ rows.push(place(nt,Math.max(0,C-nt.length-2)));
+ let line=[""];
+ const flush=()=>{while(line.length<C)line.push("");rows.push(line);line=[]};
+ for(let i=0;i<text.length;i++){
+  const ch=text[i];
+  if(ch==="\n"){map[i]=[rows.length,line.length];flush();line.push("");continue}
+  if(line.length===C){rows.push(line);line=[]}
+  if(!line.length&&ch===" "){map[i]=[rows.length,0];continue}
+  if(!line.length&&PUN.test(ch)&&rows.length>2){map[i]=[rows.length-1,C-1];rows[rows.length-1][C-1]+=ch;continue}
+  map[i]=[rows.length,line.length];
+  if(AN.test(ch)&&AN.test(text[i+1]||"")){map[i+1]=map[i];line.push(ch+text[i+1]);i++;continue}
+  line.push(ch);
+ }
+ if(line.length===C){rows.push(line);line=[]}
+ map[text.length]=[rows.length,line.length];
+ if(line.length)flush();
+ const used=rows.length-2;
+ while(rows.length<Math.max(20,map[text.length][0]+2))rows.push(blank());
+ return {rows,map,used};
+};
+const r4=()=>{
+ if($("nm").value!==s4.name)$("nm").value=s4.name;
+ if(ta.value!==s4.text)ta.value=s4.text;
+ lay=layout();
+ const focused=document.activeElement===ta;
+ let cp=focused?lay.map[Math.min(ta.selectionStart,s4.text.length)]:null;
+ if(cp&&cp[1]>=C)cp=[cp[0]+1,0];
+ grid.innerHTML=lay.rows.map((r,ri)=>`<div class="gr">${r.map((c,ci)=>`<span class="c${PUN.test(c)?" p":""}${ri<2?" ttl":""}${cp&&cp[0]===ri&&cp[1]===ci?" cur":""}" data-r="${ri}" data-c="${ci}">${esc(c)}</span>`).join("")}</div>`).join("");
+ const cc=grid.querySelector(".cur");
+ if(cc){ta.style.top=cc.offsetTop+"px";ta.style.left=cc.offsetLeft+"px"}
+ $("cnt").textContent=`글자 수(띄어쓰기 포함): ${s4.text.replace(/\n/g,"").length}자`;
+ $("lines").textContent=`원고지 ${lay.used}줄`;
+ save();
+};
+ta.addEventListener("input",()=>{s4.text=ta.value;r4()});
+ta.addEventListener("focus",r4);
+ta.addEventListener("blur",r4);
+document.addEventListener("selectionchange",()=>{if(document.activeElement===ta)r4()});
+$("paper").addEventListener("click",e=>{
+ const c=e.target.closest(".c");
+ let idx=s4.text.length;
+ if(c&&lay&&+c.dataset.r>=2){
+  const r=+c.dataset.r,k=+c.dataset.c;
+  for(let i=0;i<=s4.text.length;i++){const p=lay.map[i];if(p&&(p[0]>r||(p[0]===r&&p[1]>=k))){idx=i;break}}
+ }
+ ta.focus({preventScroll:true});ta.setSelectionRange(idx,idx);r4();
+});
+$("nm").addEventListener("input",e=>{s4.name=e.target.value;r4()});
+
+$("send").addEventListener("click",()=>{
+ const m=$("msg4");
+ if(!s4.name.trim()){m.textContent="이름을 쓰세요.";$("nm").focus();return}
+ if(!s4.text.trim()){m.textContent="원고지에 글을 쓰세요.";return}
+ const l=layout();
+ const data={name:s4.name.trim(),title:TITLE,text:s4.text,count:s4.text.replace(/\n/g,"").length,lines:l.used,
+  sheet:l.rows.slice(0,l.used+2).map(r=>r.map(c=>c||"　").join("")).join("\n")};
+ if(!API_URL){m.textContent="미리보기에서는 제출되지 않아요. index.html에 Apps Script 웹앱 주소를 넣으면 구글 시트에 저장돼요.";return}
+ $("send").disabled=true;m.textContent="제출하고 있어요…";
+ fetch(API_URL,{method:"POST",body:JSON.stringify(data)})
+  .then(r=>r.json())
+  .then(res=>{if(!res.ok)throw new Error(res.error||"오류");m.textContent=`제출했어요! (${res.time})`})
+  .catch(err=>{m.textContent="제출하지 못했어요. 다시 눌러 주세요. ("+(err&&err.message||err)+")"})
+  .finally(()=>{$("send").disabled=false});
+});
+
+/* 단계 이동: 학습자는 앞 단계를 완성해야 다음 단계로 가고, 지난 단계로 돌아갈 수 없어요 */
+const go=n=>{
+ cur=n;
+ [1,2,3,4].forEach(k=>{$("s"+k).hidden=n!==k;const t=$("t"+k);t.classList.toggle("on",n===k);t.disabled=!TEACHER});
+ if(!TEACHER&&n>reach){reach=n;store("sa-reach",reach)}
+ if(n===4)r4();
+ window.scrollTo({top:0,behavior:"smooth"});
+};
+document.querySelectorAll(".tonly").forEach(b=>b.hidden=!TEACHER);
+$("modeTag").hidden=!TEACHER;
+[1,2,3,4].forEach(k=>$("t"+k).addEventListener("click",()=>{if(TEACHER)go(k)}));
+$("next1").addEventListener("click",()=>{if(TEACHER||ok1)go(2)});
+$("next2").addEventListener("click",()=>{if(TEACHER||ok2)go(3)});
+$("next3").addEventListener("click",()=>{if(TEACHER||ok3)go(4)});
+$("back2").addEventListener("click",()=>go(1));
+$("back3").addEventListener("click",()=>go(2));
+$("back4").addEventListener("click",()=>go(3));
+
+r1();r2();r3();r4();
+go(TEACHER?1:reach);
+}
+</script>
+</body>
+</html>
